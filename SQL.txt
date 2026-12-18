@@ -1,0 +1,42 @@
+
+SELECT emp_name,
+department,
+Salary,
+CASE
+when department='IT'
+THEN CASE when
+Salary>=40000
+THEN 'IT Experienced'
+else 'IT Beginner'
+
+End
+ WHen department='HR'
+THEN case 
+when Salary>=30000 THEN 'HR Experenced'
+else 'HR Beginner'
+End
+when department='Sales'
+then 
+CASE
+when Salary>=70000 THEN 'Sales Experenced'
+else 'Sales Beginner'
+End
+else 'Other'
+End
+as Employee_Salary
+FROM employees;
+
+
+
+SELECT emp_name , 
+Salary,
+CASE
+when Salary>=70000
+then salary*0.25
+when Salary >=50000
+then Salary*0.15
+when Salary>30000
+THEN Salary*0.10
+else Salary*0.05
+end as Bouus_Amount
+FROM employees;
